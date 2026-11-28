@@ -20,7 +20,7 @@
 
 - COSCRATO, Victor; BRIDGE, Derek. Estimating and evaluating the uncertainty of rating predictions and top-n recommendations in recommender systems. ACM Transactions on Recommender Systems, v. 1, n. 2, p. 1-34, 2023.
 
-## Reading List
+## [OLD] Reading List
 
 ### Step 1: Fundamentals
 
