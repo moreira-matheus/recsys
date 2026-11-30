@@ -427,4 +427,38 @@ $$
 
 #### 2.3.3 Efficient Implementation and Computational Complexity
 
-(P. 41)
+Neighborhood-based methods are always split into an *offline* phase and an *online* phase.
+- Offline phase: computing user-user and item-item similarities and peer groups (for users and items).
+- Online phase: similarity values and peer groups are leveraged to make predictions.
+
+Let $n^\prime \ll n$ be the maximum number of specified ratings by a user and $m^\prime \ll m$ the maximum number of specified ratings of an item.
+- $n^\prime$ is maximum running time for computing similarity between users. $m^\prime$ is the mximum running time for computing similarity between items.
+- For user-based models, determining the peer group of a user requires $\mathcal O(m \cdot n^\prime)$ time. Thus, offline running time to compute peer groups for all users is $\mathcal O(m^2 \cdot n^\prime)$.
+- For item-based models, the corresponding offline running time is $\mathcal O(n^2 \cdot m^\prime)$.
+
+The space requirements of user-based models is typically $\mathcal O (m^2)$ and for item-based models is $\mathcal O (n^2)$.
+- Since often $ m > n $, user-based methods usually require more space than item-based ones.
+
+Online computation of predicted ratings requires $\mathcal O (k)$ time for both methods, where $k$ is the size of the neighborhood used for computing.
+- Computing predictions over all items to rank them for a target user requires $\mathcal O (k \cdot n)$ time for both methods.
+- Computing predictions over all users to determine the top ones to be targeted for a specific item requires $\mathcal O (k \cdot m)$ for both methods. 
+
+#### 2.3.4 Comparing User-Based and Item-Based Methods
+
+Item-based methods usually provide more accurate recommendations than user-based ones, since a user's own ratings are being used to recommend another item.
+- On the other hand, the relative accuracy also depends on the data set at hand.
+
+Item-based methods are more robust to [shilling attacks](https://dl.acm.org/doi/10.1007/s10462-012-9364-9) than user-based ones.
+- On the other hand, the differences that enable such relative robustness also lead to less diversity (and less serendipity) in the results of item-based models.
+
+Item-based can offer clear explanation for recommendation, e.g., Netflix's "because you watched 'Secrets of the Wings'".
+- Such explanations ca be obtained using the item neighborhood.
+- User-based methods can provide a different, less clear type of explanation, such as a histogram with ratings by the user's neighborhood, but with limited information, due to privacy concerns.
+
+Item-based methods are more stable in view of changes in the ratings.
+- Since the number of users tend to be mich larger than that of items, two users might have a small number of mutually rated items, but two items are more likely to have a large number of users who rated both. That said, the addition of new ratings, in user-based models, can drastically change the similarity values.
+- New users are more likely to be added and new items. Thus, the computation of item neighborhood can be done only occasionally.
+
+#### 2.3.5 Strenghts and Weaknesses of Neighborhood-Based Methods
+
+(P. 44)
