@@ -461,4 +461,24 @@ Item-based methods are more stable in view of changes in the ratings.
 
 #### 2.3.5 Strenghts and Weaknesses of Neighborhood-Based Methods
 
-(P. 44)
+Neighborhood-based methods are simple, intuitive, interpretable and easy to implement and debug.
+
+On the other hand, the offline phase can be impractical in large-scale settings and the methods have limited coverage due to sparsity.
+
+#### 2.3.6 A Unified View of User-Based and Item-Based Methods
+
+Is it possible to unify user-based and item-based methods, so that we can determine the most similar *entries*, rather than computing similarity between rows or columns, exclusively?
+- Once rows have been mean-centered, the methods are almost identical.
+- If rows are mean-centered, the Pearson correlation coefficient is identical to cosine coefficient.
+
+**Unified way**: predict entry $r_{uj}$ in the ratings matrix $R$:
+1. For a target entry $(u,j)$ determine the most similar rows/columns of the ratings matrix using cosine coefficient between rows/columns. For user-based methods rows are used, while for item-based methods, we use columns.
+2. Predict the target entry $(u,j)$ using a weighted combination of the ratings in the most similar rows/columns determined in the previous step.
+
+**Generalized way**: combining similarity between rows and between columns:
+1. For a target entry $(u,j)$ determine the most similar *entries* of the ratings matrix using a combination function of the similarity between rows and columns. E.g., sum of cosine similarity between rows and columns.
+2. Predict the target entry $(u,j)$ using a weighted combination of the ratings in the most similar *entries* determined in the first step (the weights are based on the similarities computed there).
+
+### 2.4 Clustering and Neighborhood-Based Methods
+
+(P. 45)
