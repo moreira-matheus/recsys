@@ -501,7 +501,17 @@ Challenge: ratings matrices are incomplete, what requires adaptations on cluster
 **Latent Factor Models**: Dimensionality reduction can provide a dense lower-dimensional representation of sparse ratings matrices in terms of latent factors.
 
 Ways in which latent factor models can be used in recommender systems:
-1. 
-2. 
+1. Creating a reduced representation of data based on *either* row-wise or column-wise latent factors (i.e., compressing either the item or the user dimensionality). This alleviates the sparsity problem for neighborhood-based models.
+2. Determining simultaneously the latent representations of both row and column space. (Not related to neighborhood-based methods.)
 
-(P. 47)
+**Dimensionality reduction in user-based collaborative filtering**:
+- Main idea: transform $m \times n$ ratings matrix $R$ into a lower-dimensional space using [Principal Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
+    - The resulting matrix $R^\prime$ is of size $m \times d$, with $d \ll n$.
+    - Each sparse $n$ dimensional vector of ratings corresponding to a user is transformed into a reduced $d$ dimensional space.
+    - <u>Each of the $d$ dimensions is fully specified</u>.
+- Next, similarities are computed for each target user to each other user using the reduced representation.
+    - These similarities are more robust due to the full specification.
+    - The similarities are also more efficient due to thw lower dimensionality.
+- The low-dimensional representation can be computed using [SVD](https://en.wikipedia.org/wiki/Singular_value_decomposition)-like or PCA-like methods.
+
+(P. 48)
