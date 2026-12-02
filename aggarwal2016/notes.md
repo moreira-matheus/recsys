@@ -12,6 +12,8 @@
     - 2.1 [Introduction](#21-introduction)
     - 2.2 [Key Propoerties of Ratings Matrices](#22-key-properties-of-ratings-matrices)
     - 2.3 [Predicting Ratings with Neighborhood-Based Methods](#23-predicting-ratings-with-neighborhood-based-methods)
+    - 2.4 [Clustering and Neighborhood-Based Methods](#24-clustering-and-neighborhood-based-methods)
+    - 2.5 [Dimensionality Reduction and Neighborhood Methods](#25-dimensionality-reduction-and-neighborhood-methods)
 
 ---
 
@@ -481,4 +483,19 @@ Is it possible to unify user-based and item-based methods, so that we can determ
 
 ### 2.4 Clustering and Neighborhood-Based Methods
 
-(P. 45)
+With a very large number of users and items, neighborhood-based methods can quickly become very expensive computationally.
+- E.g., for $m = 10^8$ users and $n^\prime = 100$ items, the running time for a user-based method is $\mathcal(m^2 \cdot n^\prime) = \mathcal(10^{18})$.
+
+Main idea of clustering-based methods is to replace the offline nearest-neighbor computation phase with an offline clustering phase.
+- Nearest-neighbor computation creates a large number of peer groups *centered at each possible target user*; clustering creates a smaller number of peer groups without necessarily being centered at a target.
+- Clustering is much more efficient than the $\mathcal O (m^2 \cdot n^\prime)$ timefor all peer groups.
+- The top $k$ closest peers are only computed inside the same cluster, what also improves performance.
+- Clustering granularity regulates the trade-off between accuracy and efficiency: more fine-grained clusters are more efficient but less accurate.
+
+Challenge: ratings matrices are incomplete, what requires adaptations on clustering methods.
+- [$k$ means](https://en.wikipedia.org/wiki/K-means_clustering), for instance, can be easily adapted to incomplete data: use only the observed values to compute the means, distances are computed using only the subset of dimensions specified for both the data points and cluster representatives (then distances are divided by such number of dimensions).
+- The approach would be similar for item-based methods, it would only be necessary to cluster columns rather than rows.
+
+### 2.5 Dimensionality Reduction and Neighborhood Methods
+
+(P. 47)
