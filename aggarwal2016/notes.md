@@ -498,4 +498,10 @@ Challenge: ratings matrices are incomplete, what requires adaptations on cluster
 
 ### 2.5 Dimensionality Reduction and Neighborhood Methods
 
+**Latent Factor Models**: Dimensionality reduction can provide a dense lower-dimensional representation of sparse ratings matrices in terms of latent factors.
+
+Ways in which latent factor models can be used in recommender systems:
+1. 
+2. 
+
 (P. 47)
