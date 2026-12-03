@@ -513,5 +513,20 @@ Ways in which latent factor models can be used in recommender systems:
     - These similarities are more robust due to the full specification.
     - The similarities are also more efficient due to thw lower dimensionality.
 - The low-dimensional representation can be computed using [SVD](https://en.wikipedia.org/wiki/Singular_value_decomposition)-like or PCA-like methods.
+- Firstly, we augment $R$, filling its missing entries.
+    - We estimate the missing entry with the row mean (i.e., the mean rating by user) or column mean (mean rating by item). The resulting matrix is $R_f$.
+    - Next, we compute the $n \times n$ similarity matrix between pairs of items, given by $S = R_f^{T} R_f$ (dot product), which is a [positive semi-definite matrix](https://en.wikipedia.org/wiki/Definite_matrix).
+- To determine the dominant basis vectors for SVD, we diagonalize the similarity matrix: $S = P \Delta P^T$.
+    - $P$ is a $n \times n$ matrix whose columns contain the [orthonormal](https://en.wikipedia.org/wiki/Orthonormality) [eigenvectors](https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors) of $S$.
+    - $\Delta$ is a diagonal matrix containing the non-negative eigenvalues of $S$.
+- Let $P_d$ be the $n \times d$ matrix with only the columns of $P$ corresponding to the largest $d$ eigenvectors.
+    - Then, the lower-dimensional representation of $R_f$ is given by the product $R_f P_d$.
+    - The dimensions of the reduced representation are $m \times d$, since $R_f$ is of size $m \times n$ and $P_d$, $n \times d$.
+    - Each user is then represented in a $d$ dimensional space.
+- The reduced representation is used to determine the peer group of each user.
+    - Next, the rating prediction is performed.
+- The same approach can be used for item-based collaborative filtering by applying the dimensionality reduction to the transpose of $R_f$.
 
-(P. 48)
+#### 2.5.1 Handling Problems with Bias
+
+(P. 49)
