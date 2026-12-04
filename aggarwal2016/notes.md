@@ -529,4 +529,46 @@ Ways in which latent factor models can be used in recommender systems:
 
 #### 2.5.1 Handling Problems with Bias
 
-(P. 49)
+Filling the incomplete matrix $R$ with the average values along rows or columns to obtain $R_f$ might introduce [*bias*](https://en.wikipedia.org/wiki/Bias_(statistics)).
+- The greater the proportion of unspecified entries, the greater the bias of the mean-filling technique.
+
+This kind of bias can be significant in sparse matrices, in which many entries are unspecified.
+- Possible solutions: <u>Maximum Likelihood Estimation</u> and <u>Direct Matrix Factorization of Incomplete Data</u>.
+
+**Maximum Likelihood Estimation**:
+
+The maximum likelihood estimate of the covariance between each pair of items is estimated as the covariance between only the specified entries.
+- If there are no users in common between a pair of items, covariance is estimated as $0$.
+- The reduced $n \times d$ basis matrix $P_d$ is computed by selecting the top $d$ eigenvectors of the resulting covariance matrix.
+
+To reduce the bias even further, it is possible to project the incomplete matrix $R$ (instead of $R_f$) on the reduced matrix $P_d$.
+- The idea is to compute the contribution of each observed rating to the projection on each latent vector of $P_d$, then average the contribution over the number of ratings.
+    - Let $\bar{e}_i$ be the $i$-th column (eigenvector) of $P_d$ ($e_{ji}$ is the $j$-th entry).
+    - Let $r_{uj}$ be the observed rating by user $u$ for item $j$ in $R$.
+    - Thus, the contribution of user $u$ to the projection of latent vector $\bar{e}_i$ is $r_{uj} e_{ji}$.
+    - If $I_u$ is the set of indices of the specified ratings of user $u$, then the averaged contribution $a_{ui}$ of $u$ on the $i$-th latent vector is $a_{ui} = \displaystyle\frac{\sum_{j \in I_u} r_{uj}e_{ji}}{|I_u|}$.
+- The resulting $m \times d$ matrix $A = [a_{ui}]_{m \times d}$ is used as the reduced representation of the underlying ratings matrix.
+- We can apply the same approach to the transpose of $R$ to reduce the dimensionality in the user dimension, rather than item's.
+
+**Direct Matrix Factorization of Incomplete Data**:
+
+If the sparsity level of the ratings matrix is high, the previous solution is not completely effective and the covariance estimates will still be unreliable.
+- An alternative is to use matrix factorization methods.
+
+For a moment, let us assume $R$ is fully specified.
+- We can [factorize](https://en.wikipedia.org/wiki/Singular_value_decomposition) $R$ as $R = Q \Sigma P^T$.
+    - $Q$ is an $m \times m$ matrix whose columns are the $m$ orthonormal eigenvectors of $RR^T$.
+    - $P$ is an $n \times n$ matrix whose columns contain the $n$ orthonormal eigenvectors of $R^T R$.
+    - $\Sigma$ is an $m \times n$ diagonal matrix (only entries of equal indices are non-zero) containing the square-root of the non-zero eigenvalues of $R^R R$ (or equivalently $R R^T$). These values are also referred to as *singular values*.
+- We can *approximately* factorize $R$ using *truncated* SVD, where we use only eigenvectors corresponding to $d \leq \min\{m,n\}$ largest singular values: $R \approx Q_d \Sigma_d P_d^{T}$.
+    - $Q_d$ is a $m \times d$ matrix containing the $d$ largest eigenvectors of $RR^T$.
+    - $P_d$ is a $n \times d$ matrix containing the $d$ largest eigenvectors of $R^T R$.
+    - $\Sigma_d$ is a $d \times d$ matrix containing the square-root of the $d$ largest eigenvalues of either $RR^T$ or $R^T R$ along its diagonal.
+    - $P_d$ is the reduced basis representation required for dimensionality reduction. $Q_d \Sigma_d$ contains the transformed and reduced $m \times d$ representation of the original ratings matrix in the basis corresponding to $P_d$.
+        - This approximation has the lowest [mean squared error](https://en.wikipedia.org/wiki/Mean_squared_error) of all rank $d$ factorizations.
+        - The main problem is that this approach requires a fully specified matrix.
+        - It can be recast, though, as an optimization problem, in which the square error of the factorization is optimized *only over the observed entries* of the ratings matrix.
+
+### 2.6 A Regression Modeling View of Neighborhood Methods
+
+(P. 51)
