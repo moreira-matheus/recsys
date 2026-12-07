@@ -14,6 +14,7 @@
     - 2.3 [Predicting Ratings with Neighborhood-Based Methods](#23-predicting-ratings-with-neighborhood-based-methods)
     - 2.4 [Clustering and Neighborhood-Based Methods](#24-clustering-and-neighborhood-based-methods)
     - 2.5 [Dimensionality Reduction and Neighborhood Methods](#25-dimensionality-reduction-and-neighborhood-methods)
+    - 2.6 [A Regression Modeling View of Neighborhood Methods](#26-a-regression-modeling-view-of-neighborhood-methods)
 
 ---
 
@@ -571,4 +572,27 @@ For a moment, let us assume $R$ is fully specified.
 
 ### 2.6 A Regression Modeling View of Neighborhood Methods
 
-(P. 51)
+Both the user-based and the item-based methods we have seen so far predict ratings as *linear functions* of either the ratings of the same item by similar users or of the same user for similar items.
+- User-based neighborhood method: the predicted rating is a *weighted* linear combination of other ratings of the same item.
+    - $P_u(j)$ iis the set of $k$ nearest users to target user $u$ who have also rated item $j$. 
+    - If $P_u(j)$ contained all ratings for item $j$, then the prediction function becomes similar to a linear regression.
+
+$$
+\hat{r}_{uj} = \mu_u + \displaystyle\frac{\sum_{v \in P_u(j)} \text{Sim}(u,v) \cdot (r_{vj} - \mu_v)}{\sum_{v \in P_u(j)} |\text{Sim}(u,v)|}
+$$
+
+- Item-based neighborhood method:
+    - $Q_t(u)$ represents the set of $k$ closest items to target item $t$.
+
+$$
+\hat{r}_{ut} = \displaystyle\frac{\sum_{j \in Q_t(u)} \text{AdjustedCosine}(j,t) \cdot r_{uj}}{\sum_{j \in Q_t(u)} |\text{AdjustedCosine}(j,t)|}
+$$
+
+**Neighborhood-based models are <u>heuristic</u> variants of linear regressions models**
+- Regression coefficients are heuristically set to similarity values for neighboring items/users and $0$ otherwise.
+- Can we do better by *learning* the weights with the use of an optimization formulation?
+    - Advantages: better mathematical foundations, predicted ratings are more justifiable.
+
+#### 2.6.1 User-Based Nearest Neighhbor Regression
+
+(P. 53)
