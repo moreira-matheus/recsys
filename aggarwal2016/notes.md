@@ -625,6 +625,32 @@ $$
 
 Both the consolidated and the decomposed versions are [least-squares optimization problems](https://vnav.mit.edu/material/17-18-NonLinearLeastSquares-notes.pdf) and can be solved with any off-the-shelf optimization solver.
 
-**Sparsity and Bias**
+**Sparsity and Bias Issues**
 
-(P. 54)
+Due to the sparsity of ratings matrices, the regression coefficients become heavily dependent on the *number* of peer users that have rated item $j$ along with user $u$.
+- We change the prediction function so that the regression only predicts a fraction $\displaystyle\frac{|P_u(j)|}{k}$ of the rating for $j$ by $u$.
+
+$$
+\hat{r}_{uj} \cdot \displaystyle\frac{|P_u(j)|}{k} = \mu_u + \displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - \mu_v)
+$$
+
+- One can also use a heuristic adjustment factor $\sqrt{\displaystyle\frac{|P_u(j)|}{k}}$, often simplified to $\sqrt{|P_u(j)|}$.
+- Another enhancement is replacing the constant $\mu_v$ with a bias *variable* $b_u$, learned on optimization.
+    - The model is no longer linear due to the multiplicative term $w^{user}_{vu} \cdot b^{user}_v$.
+
+$$
+\hat{r}_{uj} = b^{user}_u + \displaystyle\frac{\displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - b^{user}_{v})}{\sqrt{|P_u(j)|}}
+$$
+
+- We can also incorporate an *item* bias:
+
+$$
+\hat{r}_{uj} = b^{user}_u + b^{item}_j + \displaystyle\frac{\displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - b^{user}_v + b^{item}_j)}{\sqrt{|P_u(j)|}}
+$$
+
+- It is recommended to center the entire ratings matrix around its global mean.
+- The main problem with this model is computational: one must pre-compute all user-user relations, which is computationally expensive and requires $\mathcal O (m^2)$ space.
+
+#### 2.6.2 Item-Based Nearest Neighbor Regression
+
+(P. 55)
