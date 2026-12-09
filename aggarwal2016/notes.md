@@ -595,4 +595,36 @@ $$
 
 #### 2.6.1 User-Based Nearest Neighhbor Regression
 
-(P. 53)
+Replacing the normalized similarity coefficient with the unknown parameter $w^{user}_{vu}$:
+
+$$
+\hat{r}_{uj} = \mu_u + \sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - \mu_v)
+$$
+
+- Similarly to neighborhood models, we can use Pearson correlation coefficient to define $P_u(j)$.
+    - $k$ needs to be set at a much larger value in the regression framework.
+- $w^{user}_{uv}$ can be different from $w^{user}_{vu}$.
+- $w^{user}_{uv}$ is only defined for the $k$ different values of $v$ (user indices) that are closer to target user $u$.
+
+**Using the observed ratings to set up an optimization problem**
+
+Least-squares objective function for user $u$ (aka decomposed problem):
+
+$$
+\text{Minimize } J_u = \displaystyle\sum_{j \in I_u} (r_{uj} - \hat{r}_{uj})^2 \\
+= \displaystyle\sum_{j \in I_u} \Bigg( r_{uj} - \bigg[ \mu_u + \displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - \mu_v) \bigg] \Bigg)^2
+$$
+
+where $I_u$ is the set of items rated by user $u$.
+
+Consolidated optimization problem:
+
+$$
+\text{Minimize } \displaystyle\sum_{u=1}^{m} J_u = \displaystyle\sum_{u=1}^{m}\sum_{j \in I_u} \Bigg( r_{uj} - \bigg[ \mu_u + \displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - \mu_v) \bigg] \Bigg)^2
+$$
+
+Both the consolidated and the decomposed versions are [least-squares optimization problems](https://vnav.mit.edu/material/17-18-NonLinearLeastSquares-notes.pdf) and can be solved with any off-the-shelf optimization solver.
+
+**Sparsity and Bias**
+
+(P. 54)
