@@ -694,4 +694,36 @@ $$
 
 #### 2.6.3 Combining User-Based and Item-Based Methods
 
-(P. 57)
+Combining user-based and item-based models in a unified regression framework:
+
+$$
+\hat{r}_{uj} = b^{user}_u + b^{item}_j + \displaystyle\frac{\displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - B_{vj})}{\sqrt{|P_u(j)|}} + \displaystyle\frac{\displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot (r_{uj} - B_{uj})}{\sqrt{|Q_t(u)|}}
+$$
+
+- It is assumed the ratings matrix is centered around its global mean.
+- It is no longer possible to decompose the optimization problem into independent subproblems.
+
+#### 2.6.4 Joint Interpolation with Similarity Weighting
+
+**Idea**:
+1. predict each rating of target user $u$ with the user-based model (see [section 2.6.1](#261-user-based-nearest-neighhbor-regression)).
+2. Instead of comparing it with the observed rating of the *same* item, compare it with the observed ratings of *other* items of that user.
+
+Let $S$ be the set of all *observed* pairs of user-item combinations: $S = \{ (u,t): r_{u,t} \text{ is observed}\}$
+
+Set up an objective function that is penalized when the predicted rating $\hat{r}_{uj}$ of an item $j$ is far away from the observed rating of a similar item $s$ by the same target user $u$:
+
+$$
+\text{Minimize } \displaystyle\sum_{s:(u,s) \in S} \displaystyle\sum_{j: j\neq s} \text{AdjustedCosine}(j,s) \cdot (r_{us} - \hat{r}_{uj})^2 \\
+= \displaystyle\sum_{s:(u,s) \in S} \displaystyle\sum_{j: j\neq s} \text{AdjustedCosine}(j,s) \cdot \Bigg(r_{us} - \bigg[ \mu_u + \displaystyle\sum_{v \in P_u(j)} w^{user}_{vu} \cdot (r_{vj} - \mu_v) \bigg] \Bigg)^2
+$$
+
+where $P_u(j)$ is the set of $k$ closest users to target user $u$ that have also rated $j$.
+
+- Item-item similarities are being used as multiplicative factors, to force predicted ratings to be more similar to observed ratings of similar items.
+- User-user similarities are being used for predicting the ratings by restricting the relevant regression coefficients to the relevant peer group $P_u(j)$.
+- This model can be solved with any off-the-shelf least-squares solver.
+
+#### 2.6.5 Sparse Linear Models (SLIM)
+
+(P. 58)
