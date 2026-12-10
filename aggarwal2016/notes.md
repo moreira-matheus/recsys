@@ -653,4 +653,45 @@ $$
 
 #### 2.6.2 Item-Based Nearest Neighbor Regression
 
-(P. 55)
+Replacing the (normalized) similarity coefficient $\text{AdjustedCosine}(j,t)$ with the unknown parameter $w^{item}_{jt}$:
+
+$$
+\hat{r}_{ut} = \displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot r_{uj}
+$$
+
+where $Q_t(u)$ is the subset of $k$ nearest neighbors of item $t$ for which $u$ has provided ratings - and can be determined using adjusted cosine.
+
+We can use the known ratings in the matrix t set up an optimization problem over unknown $w^{item}_{jt}$ to minimize overall error.
+
+Least-squares objective function for item $t$ (decomposed):
+
+$$
+\text{Minimize } J_t = \displaystyle\sum_{u \in U_t} (r_{ut} - \hat{r}_{ut})^2 \\
+= \displaystyle\sum_{u \in U_t} (r_{ut} - \displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot r_{uj})^2
+$$
+
+where $U_t$ is the set of users that have rated item $t$.
+
+Consolidated optimization problem:
+
+$$
+\text{Minimize } \sum_{t=1}^n \sum_{u \in U_t} (r_{ut} - \displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot r_{uj})^2
+$$
+
+This is a least squares regression problem that cna be solved with any off-the-shelf solver.
+
+Here too adjustment factors and bias variables can be incorporated to improve performance:
+
+$$
+\hat{r}_{ut} = b^{user}_u + b^{item}_t + \displaystyle\frac{\displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot (r_{uj} - b^{user}_u + b^{item}_j)}{\sqrt{|Q_t(u)|}}
+$$
+
+Consolidating $b^{user}_u + b^{item}_j$ into a *constant* term $B_{uj}$:
+
+$$
+\hat{r}_{ut} = b^{user}_u + b^{item}_t + \displaystyle\frac{\displaystyle\sum_{j \in Q_t(u)} w^{item}_{jt} \cdot (r_{uj} - B_{uj})}{\sqrt{|Q_t(u)|}}
+$$
+
+#### 2.6.3 Combining User-Based and Item-Based Methods
+
+(P. 57)
