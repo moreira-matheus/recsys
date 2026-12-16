@@ -16,6 +16,7 @@
     - 2.5 [Dimensionality Reduction and Neighborhood Methods](#25-dimensionality-reduction-and-neighborhood-methods)
     - 2.6 [A Regression Modeling View of Neighborhood Methods](#26-a-regression-modeling-view-of-neighborhood-methods)
     - 2.7 [Graph Models for Neighborhood-Based Methods](#27-graph-models-for-neighborhood-based-methods)
+3. [Model-Based Collaborative Filtering](#chapter-3-model-based-collaborative-filtering)
 
 ---
 
@@ -828,4 +829,60 @@ A weighted version of the measure can be obtained by replacing $A$ with the weig
 
 #### 2.7.2 User-User Graphs
 
-(P. 63)
+User-user connectivity is defined by an even number of hops in the user-item graph.
+- The edges in user-user graphs are more informative than in user-item graphs.
+
+Each node $u$ corresponds to one of the users in the $m \times n$ user-item matrix.
+- $I_u$ is the set of items rated by user $u$; $I_v$ is the set of items rated by user $v$.
+- Edges are defined by horting: an asymetric relationship between users based on their having rated similar items.
+
+<u>Horting</u>: a user $u$ is said to *hort* over user $v$ at level $(F,G)$ if either of the following are true:
+
+$$
+|I_u \cap I_v| \geq F \\
+|I_u \cap I_v| / |I_u| \geq G
+$$
+
+ where $F$ and $G$ are algorithm parameters.
+
+ <u>Predictability</u>: The user $v$ predicts user $u$, if $u$ horts $v$ and there exists a linear transformation function $f(\cdot)$ such that the following is true:
+
+$$
+\displaystyle\frac{\displaystyle\sum_{k \in I_u \cap I_v} |r_{uk} - f(r_{uk})|}{|I_u \cap I_v|} \leq U
+$$
+
+where $U$ is an algorithm parameter.
+- The LHS term is the *Manhattan segmental distance*, a distance measure between the ratings of user $u$ and the transformed ratings of user $v$, a variant of the [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry) on their common specified ratings.
+
+<u>User-user predictability graph</u>: A directed graph $G$is defined, in which an edge exists from $u$ to $v$ if $v$ predicts $u$.
+- Each edge corresponds to a linear transformation that defines a prediction: the rating at the head of the edge can be used to predict the rating at the tail.
+- It is assumed that the linear transformations can be applied [transitively](https://en.wikipedia.org/wiki/Transitive_relation) over a directed path.
+- Thus, the rating of a target user $u$ for an item $k$ is computed by determining all the directed shortest paths from user $u$ to all other users who have rated $k$.
+
+<u>Rating prediction</u>: Consider a path of length $r$ from user $u$ to a user $v$ who has rated item $k$.
+- Let $f_1 ... f_r$ represent the sequence of linear transformations along the directed path from $u$ to $v$.
+- Then, the rating prediction $\hat{r}^{(v)}_{uk}$ of the rating given by $u$ for item $k$ is:
+
+$$
+\hat{r}^{(v)}_{uk} = (f_1 \circ f_2 ... \circ f_r)(r_{vk})
+$$
+
+$\hat{r}^{(v)}_{uk}$ is based on the rating of user $v$. The final rating prediction is obatined by computing it over all possible users $v$ that have rated $k$ (within a threshold distance $D$ from $u$) and averaging it.
+
+This approach can work for very sparse matrices because it uses transitivity to predict ratings. 
+
+#### 2.7.3 Item-Item Graphs
+
+Item-item-graph (also called *correlation graph*): a weighted, directed graph $G = (N,A)$.
+- If items $i$ and $j$ have both been rated by at least one common user, then both the directed edges $(i,j)$ and $(j,i)$ exist.
+- The network is asymetric, since the weights of edges $(i,j)$ and $(j,i)$ are not necessarily the same.
+
+Let $U_i$ be the set of users that have rated $i$ and $U_j$, the set of users that rated $j$. Then, the weight $w_{ij}$ of edge $(i,j)$ can be computed as follows:
+1. Initialize the weight to $|U_i \cap U_j|$.
+2. Normalize the weights so that the sum of the weights of all outgoing edges of a node are $1$.
+3. The result is a graph in which the weights on edges are random walk probabilities.
+- Note that the rating values are not used in the construction of the correlation graph, only the number of observed ratings in common between two items.
+
+## Chapter 3: Model-Based Collaborative Filtering
+
+(P. 71)
