@@ -777,4 +777,51 @@ The last two terms in the objective function are related to the [elastic net reg
 
 ### 2.7 Graph Models for Neighborhood-Based Methods
 
-(P. 60)
+#### 2.7.1 User-Item Graphs
+
+User-item graph: undirected, bipartite graph $G = (N_u \cup N_i, A)$.
+- $N_u$ is the set of nodes representing users.
+- $N_i$ is the set of nodes representing items.
+- All edges exist only between users and items.
+- An undirected edge exists in $A$ between user $i$ and item $j$ iff $u$ has rated $j$. Thus, the number of edges is equal to the number of observed ratings.
+
+<img src="./img/user-item-graph.png" width=500>
+
+<u>Main advantage</u>: two users do not need to have rated many of the same items to be considered neighbors, as long as many short paths exist between the two users.
+- This definition allows the construction of neighborhoods with the notion of [indirect connectivity](https://olizardo.github.io/networks-textbook/lesson-graphs-paths.html).
+    - Common methods: [random walk measures](https://en.wikipedia.org/wiki/Random_walk_closeness_centrality), [Katz measure](https://en.wikipedia.org/wiki/Katz_centrality).
+
+**Defining Neighborhoods with Random Walks**
+
+*Neighborhood of a user*: the set of users encountered frequently in random walks starting from the target user.
+- Common methods: [PageRank](https://en.wikipedia.org/wiki/PageRank), [SimRank](https://en.wikipedia.org/wiki/SimRank).
+- This approach is more effective for sparse matrices because it does not require two users to be *directly* connected (as for Pearson correlation coefficient) to consider them neighbors.
+
+**Defining Neighborhoods with the Katz measure**
+
+<u>Katz measure</u>: let $n^{(t)}_{ij}$ be the number of walks of length $t$ between nodes $i$ and $j$. Then, for a user-defined parameter $\beta < 1$, the Katz measure between nodes $i$ and $j$ is:
+
+$$
+\text{Katz}(i,j) = \displaystyle\sum_{t=1}^{\infty} \beta^t \cdot n^{(t)}_{ij}
+$$
+
+- $\beta$ is a discount factor that de-emphasizes walks of longer lengths.
+- For small enough $\beta$ values, the infinite summation will converge.
+
+Let $K$ be the $m \times m$ matrix of Katz coefficients between pairs of users. If $A$ is the symmetric adjacency matrix of an undirected network, then the pairwise Katz coefficient matrix can be computed as:
+
+$$
+K = \displaystyle\sum_{i=1}^{\infty} (\beta A)^i = (I - \beta A)^{-1} - I
+$$
+
+- $\beta$ should always be smaller than the inverse of the largest eigenvalue of $A$ to ensure the infinite summation converges.
+- The Katz measure is closely rated to [diffusion kernels in graphs](https://people.cs.uchicago.edu/~risi/papers/diffusion-kernels.pdf).
+
+The neighborhood is constructed with the top $k$ nodes with the largest Katz measures to the target node.
+
+A weighted version of the measure can be obtained by replacing $A$ with the weight matrix of the graph.
+- This can be useful when one wishes to weight edges in the user-item graph with the corresponding rating.
+
+#### 2.7.2 User-User Graphs
+
+(P. 63)
