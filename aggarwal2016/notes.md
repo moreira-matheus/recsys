@@ -15,6 +15,7 @@
     - 2.4 [Clustering and Neighborhood-Based Methods](#24-clustering-and-neighborhood-based-methods)
     - 2.5 [Dimensionality Reduction and Neighborhood Methods](#25-dimensionality-reduction-and-neighborhood-methods)
     - 2.6 [A Regression Modeling View of Neighborhood Methods](#26-a-regression-modeling-view-of-neighborhood-methods)
+    - 2.7 [Graph Models for Neighborhood-Based Methods](#27-graph-models-for-neighborhood-based-methods)
 
 ---
 
@@ -726,4 +727,54 @@ where $P_u(j)$ is the set of $k$ closest users to target user $u$ that have also
 
 #### 2.6.5 Sparse Linear Models (SLIM)
 
-(P. 58)
+**Sparse linear models**: based on item-item regression; encourage sparsity in regressions coefficients using regularization methods.
+- These methods work on non-negative ratings matrices (therefore, it is not assumed to be mean-centered). Thus, it is more appropriate to deal with implicit feedback.
+- These methods do not restrict regression coefficients to only the neighborhood of target item $t$.
+
+**Prediction function**:
+
+$$
+\hat{r}_{ut} = \displaystyle\sum_{j=1}^{n} w^{item}_{jt} \cdot r_{uj} \quad \forall u \in \{1, ..., m\}, \forall t \in {1, ..., n}
+$$
+
+- Exclude the target item $t$ from the [RHS](https://en.wikipedia.org/wiki/Sides_of_an_equation) to avoid overfitting.
+    - Contrain $w^{item}_{tt}$.
+
+Let $\hat{R} = [\hat{r}_{uj}]$ be the predicted ratings matrix and $W^{item} = [w^{item}_{jt}]$ be the item-item regression matrix (whose diagonal elements are all zero, $\text{Diag}(W^{item}) =0$).
+
+**Matrix-based prediction function**:
+
+$$
+\hat{R} = R W^{item}
+$$
+
+Thus, the main goal is to minimize the norm $||R - RW^{item}||^2$ with some regularization terms.
+
+$$
+\text{Minimize } J^{s}_t = \displaystyle\sum_{u=1}^{m} (r_{ut} - \hat{r}_{ut})^2 + \lambda \cdot\displaystyle\sum_{j=1}^{n} (w^{item}_{jt})^2 + \lambda_1 \cdot \displaystyle\sum_{j=1}^{n} |w^{item}_{jt}| \\
+= \displaystyle\sum_{u=1}^{m} (r_{ut} - \sum_{j=1}^{n} w^{item}_{jt} \cdot r_{uj})^2 + \lambda \cdot\displaystyle\sum_{j=1}^{n} (w^{item}_{jt})^2 + \lambda_1 \cdot \displaystyle\sum_{j=1}^{n} |w^{item}_{jt}|
+$$
+
+subject to
+
+$$
+w^{item}_{jt} \geq 0, \quad \forall j \in \{1, ..., n\}, \quad
+w^{item}_{tt} = 0
+$$
+
+The last two terms in the objective function are related to the [elastic net regularizer](https://en.wikipedia.org/wiki/Elastic_net_regularization).
+- $L_1$ regularization component leads to sparse solutions for weights $w_{jt}$, what in turn ensures each predicted rating is expressed as an interpretable linear combination of the ratings of a small number of related items.
+- Since the weights are non-negative, the corresponding items are positively related in a very interpretable way.
+- The optimization problem is solved using [coordinate descent method](https://en.wikipedia.org/wiki/Coordinate_descent), even though any off-the-self solver can do it.
+
+**Differences between SLIM and and linear regression model**:
+
+1. Regression models restricts non-zero coefficients for each target to at most $k$ neighbors; SLIM can have as many as $|U_t|$ non-zero coefficients.
+2. SLIM is primarily designed for implicit feedback datasets (or ratings which arbitrary values to reprensent only positive preferences).
+3. In linear regression models there is no non-negativiy constraint.
+4. Although SLIM proposes a prediction model for ratings, it is more frequently used for *ranking* the items according to their predicted rating value.
+5. SLIM does not explicitly adjust for varying number of specified ratings with heuristic adjustment factors.
+
+### 2.7 Graph Models for Neighborhood-Based Methods
+
+(P. 60)
