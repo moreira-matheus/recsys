@@ -282,7 +282,9 @@ Ratings matrix: $m \times n$ matrix $R = [r_{uj}]$
     2. Due to the rarity of ratings for long tail items, it is more difficult to provide robust predictions for them. This might affect the recommendations' *diversity*.
     3. Frequently rated items are fewer in number. For algorithms such as neighborhood-based collaborative filtering, those few frequently-rated observations will be the basis for predictions, even though they might not be representative of the low-frequency items.
 
+<p align="center">
 <img src="./img/ratings-long-tail.png" width=500>
+</p>
 
 ### 2.3 Predicting Ratings with Neighborhood-Based Methods
 
@@ -785,7 +787,9 @@ User-item graph: undirected, bipartite graph $G = (N_u \cup N_i, A)$.
 - All edges exist only between users and items.
 - An undirected edge exists in $A$ between user $i$ and item $j$ iff $u$ has rated $j$. Thus, the number of edges is equal to the number of observed ratings.
 
+<p align="center">
 <img src="./img/user-item-graph.png" width=500>
+</p>
 
 <u>Main advantage</u>: two users do not need to have rated many of the same items to be considered neighbors, as long as many short paths exist between the two users.
 - This definition allows the construction of neighborhoods with the notion of [indirect connectivity](https://olizardo.github.io/networks-textbook/lesson-graphs-paths.html).
