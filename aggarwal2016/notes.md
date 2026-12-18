@@ -17,6 +17,13 @@
     - 2.6 [A Regression Modeling View of Neighborhood Methods](#26-a-regression-modeling-view-of-neighborhood-methods)
     - 2.7 [Graph Models for Neighborhood-Based Methods](#27-graph-models-for-neighborhood-based-methods)
 3. [Model-Based Collaborative Filtering](#chapter-3-model-based-collaborative-filtering)
+4. Content-Based Recommender Systems
+5. Knowledge-Based Recommmender Systems
+6. Ensemble-Based and Hybrid Recommender Systems
+7. [Evaluating Recommender Systems](#chapter-7-evaluating-recommender-systems)
+    - 7.1 [Introduction](#71-introduction)
+    - 7.2 [Evaluation Paradigm](#72-evaluation-paradigms)
+    - 7.3 [General Goals of Evaluation Design](#73-general-goals-of-evaluation-design)
 
 ---
 
@@ -885,4 +892,118 @@ Let $U_i$ be the set of users that have rated $i$ and $U_j$, the set of users th
 
 ## Chapter 3: Model-Based Collaborative Filtering
 
-(P. 71)
+[TODO]
+
+## Chapter 7: Evaluating Recommender Systems
+
+### 7.1 Introduction
+
+Online evaluation:
+- User reactions are measured in view of presented recommendations. Ex.: conversion rate of users clicking on recommended articles.
+- Given the necessity of user participation, it is seldom feasible to use it in benchmarking or research. 
+
+Offline evaluation:
+- Due to the usage of historical data, provides more flexibility and less cost.
+- By far the most common method in reseaerch and benchmarking.
+
+<u>Designing evaluation methods</u>:
+- *Evaluation goals*: although accuracy is the most important part of evaluation, it is also important to take into account dimensions such as novelty, trust, coverage, and serendipity.
+- *Experimental design issues*: it is important neither to underestimate nor overestimate the accuracy. For instance, if the same set of ratings is used for model construction and accuracy evaluation, the accuracy will be overestimated.
+- *Accuracy metrics*: recommender systems can be evaluated in terms of the accuracy of a rating or of ranking the items.
+
+### 7.2 Evaluation Paradigms
+
+#### 7.2.1 User Studies
+
+-Users are recruited and asked to interact with the recommender system.
+- User feedback is collected before and after interaction. Information is also collected during interaction.
+- Data is used to infer how the users like the system.
+- Limitations:
+    - The user's awareness about testing the system might bias their choices and actions.
+    - It is difficult and expensive to recruit large cohorts of users for the evaluation.
+
+#### 7.2.2 Online Evaluation
+
+- Similar to user studies, but the users are ofter real users interacting with a fully deployed system.
+- This approach is usually less susceptible to bias.
+- A very typical metric used to measure the effectiveness of the recommender system on users is the *conversion rate*: the frequency in which a user selects the recommended article.
+- [A/B testing](https://en.wikipedia.org/wiki/A/B_testing):
+    1. Segment the users into two groups A and B.
+    2. Use one algorithm for group A and another one for group B for a period of time, while keeping other conditions across the two groups as similar as possible.
+    3. Compare the conversion rate of the two groups.
+
+#### 7.2.3 Offline Evaluation with Historical Data Sets
+
+- Main advantage of using historical data sets: they do not require access to a large user base.
+- One can easily use multiple data sets from various domains to test the generalizability of the recommender system.
+- The main disadvantage is that offline evalautions do not measure the actual propensity of the user to react to the recommender system in the future.
+
+### 7.3 General Goals of Evaluation Design
+
+#### 7.3.1 Accuracy
+
+Let $R$ be the ratings matrix in which $r_{uj}$ is the known rating of user $u$ for item $j$.
+- Given that $\hat{r}_{uj}$ is the estimate of the recommendation algorithm, then, the entry-specific error of the estimation is $e_{uj} = r_{uj} - \hat{r}_{uj}$.
+- The overall errors is the average of the entry-specific errors in terms of absolute or squared values.
+- If the system outputs a ranking rather than specific ratings, is evaluate with different methods.
+
+**Components of accuracy evaluation**:
+1. Designing the accuracy evaluation: if $S is the set of observed entries in the ratings matrix, then a small subset $E \subset S$ is used for evaluation and $S - E$ is used for training.
+2. Accuracy metrics: considering the entry-specific error for a rating $e_{uj} = r_{uj} - \hat{r}_{uj}$, the overall error over the set $E of entries can be computed
+- Using the [mean squared error](https://en.wikipedia.org/wiki/Mean_squared_error) (MSE): $MSE = \displaystyle\frac{\displaystyle\sum_{(u,j) \in E} e^{2}_{uj}}{|E|}$.
+- Or its square root, the [root mean square error](https://en.wikipedia.org/wiki/Root_mean_square_deviation) (RMSE): $RMSE = \sqrt{MSE}$. 
+
+#### 7.3.2 Coverage
+
+Coverage: the ability of a recommender system to recommend a certain proportion of the items or to a certain portion of the users.
+- *User-space coverage*: fraction of users for which at least $k$ ratings may be predicted. $k$ is the expected size of the recommendation list.
+    - Any algorithm can provide full coverage by simply predicting random ratings for user-item combinations whose ratings it cannot predict.
+    - For that reason, user-space coverage needs to be evaluated in terms of the trade-off between accuracy and coverage.
+- *Item-space coverage*: fraction of items for which the ratings of at least $k$ users can be predicted. Most used definition, though, is <u>catalog coverage</u>, specifically suited for recommendation lists.
+    - Let $T_u$ represent the list of top $k$ items recommended to user $u \in \{1...m\}$, the catalog coverage is the fraction of items recommended to at least one user: $CC = \displaystyle\frac{\Bigg|\displaystyle\bigcup_{u=1}^{m} T_u \Bigg|}{n}$.
+
+#### 7.3.3 Confidence and Trust
+
+Confidence measures the system's faith in the recommendation, trust measures the user's faith in the evaluation.
+
+Recommender systems may report ratings together with confidence estimates, for instance, a confidence interval on the range of predicted ratings.
+
+The simplest way to measure trust is to conduct user surveys during the experiments in which the users are explicitly queried about their trust in the results. 
+
+#### 7.3.4 Novelty
+
+Novelty evaluates the likelihood of a recommender system to give recommendations to the user that they are not aware of, or that they have not seen before.
+
+It is possible to approximately evaluate novelty with offline methods, as long as time stamps are available with ratings.
+- One can remove from the training data all ratings created after time $t_0$.
+
+#### 7.3.5 Serendipity
+
+Serendipity is a measure of the level of surprise  in successful recommendations.
+- All serendipitious recommendations are novel, but the converse is not always true.
+
+Ways of measuring:
+1. Online methods: the recommender system collects user feedback both on how useful and how *unexpected*  a recommendation is. The fraction of recommendations which are both useful and non-obvious can be used as a measure of serendipity.
+2. Offline methods: one can use a primitive recommender system, with a high propensity for obvious recommendations, as a benchmark of non-serendipitious recommendation.
+
+#### 7.3.6 Diversity
+
+Diversity implies that the set of proposed recommendations *within a single recommended list* should be as diverse as possible.
+
+Diversity can be measured in terms of the content-centric similarity between pairs of items.
+- Ex.: the vector-space representation of each item description can be used for the similarity computation. Lower similarity indicate greater diversity.
+
+#### 7.3.7 Robustness and Stability
+
+> "A recommender system is stable and robust when the recommendations are not significantly affected in the presence of attacks such as fake ratings or when the patterns in the data evolve significantly over time." (p. 235)
+
+#### 7.3.8 Scalability
+
+Measures for determining the scalability of a system:
+1. *Training time*: the overall time for training a model (usually offline).
+2. *Prediction time*: the time the model takes for generating a recommendation (which determines the latency with which the user perceives the system).
+3. *Memory requirements*: When the ratings matrices are large, it is sometimes a challenge to hold the entire matrix in the main memory.
+
+### 7.4 Design Issues in Offline Recommender Evaluation
+
+(P. 235)
