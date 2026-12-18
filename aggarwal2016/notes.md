@@ -24,6 +24,8 @@
     - 7.1 [Introduction](#71-introduction)
     - 7.2 [Evaluation Paradigm](#72-evaluation-paradigms)
     - 7.3 [General Goals of Evaluation Design](#73-general-goals-of-evaluation-design)
+    - 7.4 [Design Issues in Offline Recommnder Evaluation](#74-design-issues-in-offline-recommender-evaluation)
+    - 7.5 [Accuracy Metrics in Offline Evaluation](#75-accuracy-metrics-in-offline-evaluation) 
 
 ---
 
@@ -1006,4 +1008,77 @@ Measures for determining the scalability of a system:
 
 ### 7.4 Design Issues in Offline Recommender Evaluation
 
-(P. 235)
+To avoid overestimating the accuracy by using the same entries for training and evaluating, the data is usually divided into three parts:
+1. <u>Training data</u>: used to build the training model. Can be used across multiple models to select the one that works best.
+2. <u>Validation data</u>: used for model selection and parameter tuning. If multiple models have been built with the same training data, the validation data are used to determine the accuracy of each model and select the best one.
+3. <u>Testing data</u>: used to asses the accuracy of the final (tuned) model, *only once at the very end of the process*, to avoid [data leakage](https://en.wikipedia.org/wiki/Leakage_(machine_learning)).
+
+### 7.5 Accuracy Metrics in Offline Evaluation
+
+#### 7.5.1 Measuring the Accuracy of Ratings Prediction
+
+Let $S$ be the set of observed entries, and $E \subset S$ the set of entries in the test set used for evaluation.
+- Each entry in $E is a user-item index pair of the form $(u,j)$ corresponding to a position in the ratings matrix.
+
+Let $r_{uj}$ be the value of the (hidden) rating of entry $(u,j) \in E$.
+- Let $\hat{r}_{uj}$ be the predicted rating of the entry $(u,j)$.
+- The entry-specific error is given by $e_{uj} = r_{uj} - \hat{r}_{uj}$.
+
+**Mean squared error** (MSE):
+
+$$
+MSE = \displaystyle\frac{\displaystyle\sum_{(u,j) \in E} e^2_{uj}}{|E|}
+$$
+
+**Root mean squared error** (RMSE):
+
+$$
+RMSE = \sqrt{\displaystyle\frac{\displaystyle\sum_{(u,j) \in E} e^2_{uj}}{|E|}}
+$$
+
+RMSE tends to penalize disproportionately large errors, because of the squared term in the summation.
+
+**Mean absolute error** (MAE):
+
+$$
+MAE = \displaystyle\frac{\displaystyle\sum_{(u,j) \in E} |e_{uj}|}{|E|}
+$$
+
+MAE does *not* penalize disproportionately penalize large errors.
+
+**Normalized RMSE and MAE** (NRMSE, NMAE):
+
+$$
+NRMSE = \displaystyle\frac{RMSE}{r_{max} - r_{min}} \quad
+NMAE = \displaystyle\frac{MAE}{r_{max} - r_{min}}
+$$
+
+where $r_{max}$ and $r_{min}$ are the maximum and minimum observed ratings, respectively.
+
+The normalized values of RMSE and MAE always lie in the range $(0,1)$, and therefore more interpretable and appropriate to use while comparing different data sets with varying scales of ratings.
+
+#### 7.5.2 Evaluating Ranking via Correlation
+
+Rank Correlation Coefficients:
+1. [Spearman rank correlation coefficient](https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient):
+    - Rank all items in both the recommender's prediction and the ground truth and compute Pearson correlation coefficient.
+    - Computed values range in $(-1, +1)$ and larger positive values are desirable.
+    - It is specific to user $u$ and can be averaged over all users to obtain a global value.
+2. [Kendall rank correlation coefficient](https://en.wikipedia.org/wiki/Kendall_rank_correlation_coefficient):
+    - For each pair of items $j,k$, compute the credit $C(j,k)$ by comparing the predicted ranking with the ground-truth ranking.
+    $$
+    C(j,k) =\begin{cases}
+    +1 & j, k \text{ concordant (in the same relative order)} \\
+    -1 & j, k \text{ discordant (in a different relative order)} \\
+    0 & j, k \text{ tied}
+    \end{cases}
+    $$
+    - The coefficient $\tau_{u}$, specific to user $u$, is computed as:
+    $$
+    \tau_{u} = \displaystyle\frac{\displaystyle\sum_{j < k}C(j,k)}{|I_u| \cdot (|I_u| - 1) / 2}
+    $$
+    - The user-specific value of $\tau_u$ can be averaged over all users to obtain a global measure.
+
+#### 7.5.3 Evaluating Ranking via Utility
+
+(P. 244)
