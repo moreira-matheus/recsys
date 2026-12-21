@@ -1081,4 +1081,65 @@ Rank Correlation Coefficients:
 
 #### 7.5.3 Evaluating Ranking via Utility
 
-(P. 244)
+Let $I_u$ be the set of items rated by user $u$ (kept hidden from the recommender system before evaluation).
+- For any item $j \in I_u$, its *rating-based* utility is to the user is assumed to be $\max\{r_{uj} - C_u, 0\}$, where $C_u$ is a break-even (neutral) rating for user $u$ (say, its mean rating).
+- The *ranking-based* utility of the item is $2^{-(v_j -1)/\alpha}$, where $v_j$ is the rank of item $j$ and $\alpha$ is a half-life parameter.
+- The utility $F(u,j)$ of item $j \in I_u$ to user $u$ is defined as the product of both utilities:
+
+$$
+F(u,j) = \displaystyle\frac{\max\{r_{uj} - C_u, 0\}}{2^{(v_j - 1)/\alpha}}
+$$
+
+- The R-score for user $u$ is the sum of $F(u,j)$ over all hidden ratings in $I_u$:
+
+$$
+\text{R-score}(u) = \displaystyle\sum_{j \in I_u,\ v_j \leq L} F(u,j)
+$$
+
+where $L < n$ is the size of the recommendation list (expected to be less than the number of items).
+
+- The overall R-score is the sum over all users:
+
+$$
+\text{R-score} = \displaystyle\sum_{u=1}^{m} \text{R-score}(u)
+$$
+
+**Discounted Cumulative Gain** (DCG):
+
+$$
+DCG = \frac{1}{m}\sum_{u=1}^{m} \sum_{j \in I_u} \frac{g_{uj}}{\log_2(v_j + 1)} 
+$$
+
+where $g_{uj}$ represents the utility (or gain) of item $j$ for user $u$.
+- It is usually set to an exponential function of the relevance $rel_{uj}$: $g_{uj} = 2^{rel_{uj}} - 1$.
+- For a recommended list, compute the inner summation over $v_j \leq L$.
+
+The **normalized discounted cumulative gain** (NDCG) is the ratio of DCG to its ideal value IDCG (DCG computed over the ground truth rankings):
+
+$$
+NDCG = \frac{DCG}{IDCG}
+$$
+
+**Average Reciprocal Hit Rate** (ARHR):
+
+Designed for implicit feedback data sets, in which $r_{uj} \in \{0,1\}$. For user $u$:
+
+$$
+ARHR(u) = \sum_{j \in I_u} \frac{r_{uj}}{v_{j}}
+$$
+
+- For recommendation lists, compute the summation over $v_j \leq L$.
+
+The global value is the average over all users:
+
+$$
+ARHR = \frac{1}{m} \sum_{u=1}^{m} ARHR(u)
+$$
+
+- Also known as the **mean reciprocal rank** (MRR).
+
+**Mean Average Precision** ([MAP](https://en.wikipedia.org/wiki/Evaluation_measures_(information_retrieval)#Mean_average_precision)): the fraction of relevant items in a recommended list of length $L$ for a user.
+
+#### 7.5.4 Evaluating Ranking via Receiver Operating Characteristic
+
+(P. 247)
