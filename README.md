@@ -8,40 +8,97 @@
 
 - JANNACH, Dietmar et al. **Recommender systems: an introduction**. Cambridge University Press, 2010, Cambridge Books Online, 2011.
 
-### Articles
+## Reading List
 
-- DA SILVA, Eduardo Ferreira et al. How Much Do Reviews Really Contribute? A Study on Text-Enriched Matrix Factorization for Recommendations. arXiv preprint arXiv:2606.16973, 2026.
+<u>Working Title</u>: Propagation of Interaction-Matrix Perturbations across Multiple Graph Representations in Recommender Systems: A Spectral Analysis of Recommendation Stability
 
-- PIRES, Joel Machado; DA SILVA, Eduardo Ferreira; DURÃO, Frederico Araújo. A Systematic Analysis of Methods for Uncertainty Quantification in Distribution-based Recommender Systems. In: Simpósio Brasileiro de Banco de Dados (SBBD). SBC, 2026. p. 673-686.
+### Tier 0: Fundamentals
 
-- COSTA, Gabriel Gonçalves Faria et al. Exploiting semantic similarities applied to recommender systems with Content-Based Filtering. Texto Livre, v. 19, p. e51173, 2026.
+AGGARWAL, Charu C. **Recommender systems**. Springer, 2016.
 
-- PIRES, Joel Machado; SILVA, Eduardo Ferreira da; DURÃO, Frederico Araújo. Exploiting distribution-based confidence integration in graph neural network recommenders. Applied Intelligence, v. 56, n. 5, p. 142, 2026.
+- ✅ Chapter 1: An Introduction to Recommender Systems
+- ✅ Chapter 2: Neighborhood-Based Collaborative Filtering
+- ⌛ Chapter 3: Model-Based Collaborative Filtering
+- ⌛ Chapter 7: Evaluating Recommender Systems
 
-- COSCRATO, Victor; BRIDGE, Derek. Estimating and evaluating the uncertainty of rating predictions and top-n recommendations in recommender systems. ACM Transactions on Recommender Systems, v. 1, n. 2, p. 1-34, 2023.
+### Week 1: Graph-based recommendation
 
-## [OLD] Reading List
+<u>Goal</u>: Understand user-item bipartite graphs, adjacency matrices and graph propagation.
 
-### Step 1: Fundamentals
+<u>Deliverable</u>: Notes explaining bipartite graphs and LightGCN propagation.
 
-1. Aggarwal, 2016:
-    - Chapter 1: An Introduction to Recommender Systems ✅
-    - Chapter 2: Neighborhood-Based Collaborative Filtering
-    - Chapter 3: Model-Based Collaborative Filtering
-    - Chapter 7: Evaluating Recommender Systems
+<u>Readings</u>:
 
-2. Koren, Bell and Volinsky (2009), Matrix Factorization Techniques for Recommender Systems. ✅
+- WANG, Xiang et al. Neural Graph Collaborative Filtering. In: Paris, France: Association for Computing Machinery, 2019. DOI: https://doi.org/10.1145/3331184.3331267. Disponível em: https://doi.org/10.1145/3331184.3331267.
 
-3. Practice: implement matrix factorization for MovieLens, measure error, HR and nDCG, separating more and less active users.
+- HE, Xiangnan et al. LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation. In: Virtual Event, China: Association for Computing Machinery, 2020. DOI: https://doi.org/10.1145/3397271.3401063. Disponível em: https://doi.org/10.1145/3397271.3401063.
 
-### Step 2: Articles of Interest
+### Week 2: Multi-graph recommendation
 
-4. Costa et al. (2026), Exploiting semantic similarities applied to recommender systems with Content-Based Filtering.
+<u>Goal</u>: Understand user-user, item-item and user-item graph representation.
 
-5. Da Silva et al. (2026), How Much Do Reviews Really Contribute? A Study on Text-Enriched Matrix Factorization for Recommendations.
+<u>Deliverable</u>: Diagram and mathematical description of the three graph representations.
 
-6. Pires, Da Silva and Durão (2026), A Systematic Analysis of Methods for Uncertainty Quantification in Distribution-based Recommender Systems.
+<u>Readings</u>:
 
-### Step 3: Uncertainty and Calibration
+- SUN, Jianing et al. Multi-graph Convolution Collaborative Filtering. In: 2019. DOI: https://doi.org/10.1109/ICDM.2019.00165.
 
-7. Coscrato & Bridge (2023), Estimating and evaluating the uncertainty of rating predictions and top-n recommendations in recommender systems.
+### Week 3: Graph projections and co-occurrence
+
+<u>Goal</u>: Understand $RR^T$, $R^TR$, and graph construction from shared interactions.
+
+<u>Deliverable</u>: Python implementation of $RR^T$ and $R^TR$.
+
+<u>Readings</u>:
+
+- ZHOU, Tao et al. Bipartite network projection and personal recommendation. Phys. Rev. E, [s. l.], v. 76, n. 4, p. 46115, out. 2007. DOI: https://doi.org/10.1103/PhysRevE.76.046115. Disponível em: https://link.aps.org/doi/10.1103/PhysRevE.76.046115.
+
+- (OPTIONAL) AHMED, Nesreen; DUFFIELD, Nick; XIA, Liangzhen. Sampling for Approximate Bipartite Network Projection. In: LANG, Jérôme (org.). International Joint Conferences on Artificial Intelligence Organization, jul. 2018. DOI: https://doi.org/10.24963/ijcai.2018/456. Disponível em: https://doi.org/10.24963/ijcai.2018/456.
+
+- (OPTIONAL) LIANG, Dawen et al. Factorization Meets the Item Embedding: Regularizing Matrix Factorization with Item Co-occurrence. In: Boston, Massachusetts, USA: Association for Computing Machinery, 2016. DOI: https://doi.org/10.1145/2959100.2959182. Disponível em: https://doi.org/10.1145/2959100.2959182.
+
+### Week 4: Matrix perturbation theory
+
+<u>Goal</u>: Study matrix norms, perturbation magnitude, low-rank perturbations and matrix multiplication.
+
+<u>Deliverable</u>: Notes on matrix norms and perturbation equations. 
+
+<u>Readings</u>:
+
+- STEWART, G. W.; SUN, J. Matrix Perturbation Theory. [S. l.]: Elsevier Science, 1990. Disponível em: https://books.google.com.br/books?id=bIYEogEACAAJ.
+
+### Week 5: Graph theory and structure 
+
+<u>Goal</u>: Understand adjacency matrices, degree distributions, graph density and Laplacians.
+
+<u>Deliverable</u>: Summary of relevant graph structural properties.
+
+<u>Readings</u>:
+
+- MERRIS, Russell. Laplacian matrices of graphs: a survey. Linear Algebra and its Applications, [s. l.], v. 197-198, p. 143-176, 1994. DOI: https://doi.org/https://doi.org/10.1016/0024-3795(94)90486-3. Disponível em: https://www.sciencedirect.com/science/article/pii/0024379594904863.
+
+### Week 6: Graph perturbation and stability
+
+<u>Goal</u>: Understand how graph modifications affect graph operators and GNN stability.
+
+<u>Deliverable</u>: Notes connecting graph perturbations to stability. 
+
+<u>Readings</u>:
+
+- GAMA, Fernando; RIBEIRO, Alejandro; BRUNA, Joan. Stability of graph neural networks to relative perturbations. In: ICASSP 2020-2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2020. p. 9070-9074. Disponível em: https://arxiv.org/pdf/1910.09655.
+
+### Week 7: Mathematical formulation
+
+<u>Goal</u>: Formalize how $\Delta R$ propagates into the three adjacency matrices.
+
+<u>Deliverable</u>: Preliminary mathematical formulation of paper 1.
+
+<u>Task</u>: Review the previous readings and derive the perturbation equations.
+
+### Week 8: Experimental preparation
+
+<u>Goal</u>: Build the initial experimental framework for paper 1.
+
+<u>Deliverable</u>: Initial experimental results using MovieLens.
+
+<u>Task</u>: Review [MovieLens documentation](https://grouplens.org/datasets/movielens/100k/) and implement graph construction and perturbation experiments.
