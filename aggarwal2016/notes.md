@@ -25,7 +25,8 @@
     - 7.2 [Evaluation Paradigm](#72-evaluation-paradigms)
     - 7.3 [General Goals of Evaluation Design](#73-general-goals-of-evaluation-design)
     - 7.4 [Design Issues in Offline Recommnder Evaluation](#74-design-issues-in-offline-recommender-evaluation)
-    - 7.5 [Accuracy Metrics in Offline Evaluation](#75-accuracy-metrics-in-offline-evaluation) 
+    - 7.5 [Accuracy Metrics in Offline Evaluation](#75-accuracy-metrics-in-offline-evaluation)
+    - 7.6 [Limitations of Evaluation Measures](#76-limitations-of-evaluation-measures) 
 
 ---
 
@@ -1185,7 +1186,13 @@ The ROC curve is obtained by plotting the FPR on the x-axis and the TPR on the y
   <sub>Source: <a href="https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/">GeeksforGeeks</a>.</sub>
 </div>
 
+### 7.6 Limitations of Evaluation Measures
 
-#### 7.5.5 Which Ranking Measure is Best?
+[Selection bias](https://en.wikipedia.org/wiki/Selection_bias) (or [Missing Not At Random](https://en.wikipedia.org/wiki/Missing_data#Missing_not_at_random)): "the fact that a particular user has chosen not to rate a particular item thus far has a significant impact on what her rating would be if the user were forced to rate all items".
+- It can lead to an incorrect relative evaluation of algorithms.
+- Possible solutions:
+    - To not select missing ratings at random, but select test ratings based on their likelihood to be rated in the future.
+    - To not divide ratings at random between training and test, but rather *temporally* with the more recent ratings in the test data.
+    - To correct the bias by modeling it in the ratings distribution within evaluation measures. 
 
-(P. 250)
+(BACK TO CHAPTER 3)

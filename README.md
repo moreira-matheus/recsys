@@ -19,7 +19,7 @@ AGGARWAL, Charu C. **Recommender systems**. Springer, 2016.
 - ✅ Chapter 1: An Introduction to Recommender Systems
 - ✅ Chapter 2: Neighborhood-Based Collaborative Filtering
 - ⌛ Chapter 3: Model-Based Collaborative Filtering
-- ⌛ Chapter 7: Evaluating Recommender Systems
+- ✅ Chapter 7: Evaluating Recommender Systems
 
 ### Week 1: Graph-based recommendation
 
