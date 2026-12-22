@@ -1142,4 +1142,50 @@ $$
 
 #### 7.5.4 Evaluating Ranking via Receiver Operating Characteristic
 
-(P. 247)
+**Precision-recall curve**:
+
+For any given size $t$ of a recommended list, the set of recommended items is $\mathcal S (t)$. Let $\mathcal G$ be the true set of relevant items (ground-truth positives) consumed by the user.
+
+*Precision* is then defined as the *percentage of recommended items that turn out to be relevant*:
+
+$$
+\text{Precision}(t) = 100 \cdot \frac{|\mathcal S(t) \cap \mathcal G|}{|\mathcal S(t)|}
+$$
+
+*Recall* (also known as *True Positive Rate*, or TPR) is defined as the *percentage of ground-truth positives that have been recommended as positive* in a list of size $t$:
+
+$$
+\text{Recall}(t) = TPR(t) = 100 \cdot \frac{|\mathcal S(t) \cap \mathcal G|}{|\mathcal G|}
+$$
+
+*F1-score* is the harmonic mean of precision and recall:
+
+$$
+F_1(t) = \frac{2 \cdot \text{Precision}(t) \cdot \text{Recall}(t)}{\text{Precision}(t) + \text{Recall}(t)}
+$$
+
+The *False Positive Rate* is the *percentage of ground-truth **negatives*** hat have been recommended*:
+
+$$
+FPR(t) = 100 \cdot \frac{|\mathcal S(t) - \mathcal G|}{|\mathcal U - \mathcal G|}
+$$
+
+where $\mathcal U$ represents the universe of all items (consequently, $\mathcal U - \mathcal G$ represents all negatives).
+
+**Receiver Operating Characteristic (ROC) curve**:
+
+The ROC curve is obtained by plotting the FPR on the x-axis and the TPR on the y-axis for varying values of $t$.
+- End points of the curve are always going to be $(0,0)$ and $(100, 100)$.
+- A random method is expected to exhibit performance along the diagonal line connecting these points.
+- The area under the ROC curve (also known as AUC) provides a concrete quantitative evaluation of the effectiveness of a particular method.
+
+<p align="center">
+<figure>
+<img src="./img/roc-curve.png" width=500>
+<figcaption>Source: <a href="https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/">GeeksforGeeks</a>.</figcaption>
+</figure>
+</p>
+
+#### 7.5.5 Which Ranking Measure is Best?
+
+(P. 250)
