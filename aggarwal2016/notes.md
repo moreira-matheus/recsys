@@ -17,6 +17,7 @@
     - 2.6 [A Regression Modeling View of Neighborhood Methods](#26-a-regression-modeling-view-of-neighborhood-methods)
     - 2.7 [Graph Models for Neighborhood-Based Methods](#27-graph-models-for-neighborhood-based-methods)
 3. [Model-Based Collaborative Filtering](#chapter-3-model-based-collaborative-filtering)
+    - 3.6 [Latent Factor Models](#36-latent-factor-models)
 4. Content-Based Recommender Systems
 5. Knowledge-Based Recommmender Systems
 6. Ensemble-Based and Hybrid Recommender Systems
@@ -895,7 +896,9 @@ Let $U_i$ be the set of users that have rated $i$ and $U_j$, the set of users th
 
 ## Chapter 3: Model-Based Collaborative Filtering
 
-[TODO]
+### 3.6 Latent Factor Models
+
+(P. 90)
 
 ## Chapter 7: Evaluating Recommender Systems
 
