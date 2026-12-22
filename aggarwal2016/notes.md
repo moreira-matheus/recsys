@@ -1179,12 +1179,12 @@ The ROC curve is obtained by plotting the FPR on the x-axis and the TPR on the y
 - A random method is expected to exhibit performance along the diagonal line connecting these points.
 - The area under the ROC curve (also known as AUC) provides a concrete quantitative evaluation of the effectiveness of a particular method.
 
-<p align="center">
-<figure>
-<img src="./img/roc-curve.png" width=500>
-<figcaption>Source: <a href="https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/">GeeksforGeeks</a>.</figcaption>
-</figure>
-</p>
+<div align="center">
+  <img src="./img/roc-curve.png" width="500" alt="ROC Curve">
+  <br>
+  <sub>Source: <a href="https://www.geeksforgeeks.org/machine-learning/auc-roc-curve/">GeeksforGeeks</a>.</sub>
+</div>
+
 
 #### 7.5.5 Which Ranking Measure is Best?
 
