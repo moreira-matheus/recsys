@@ -898,7 +898,33 @@ Let $U_i$ be the set of users that have rated $i$ and $U_j$, the set of users th
 
 ### 3.6 Latent Factor Models
 
-(P. 90)
+Idea: exploit the high correlation between portions of the rows and columns of data matrices.
+- Given the built-in redundancies in the data, the resulting data matrix can be approximated quite well by a *fully specified* low rank matrix, using a small subset of the entries in the original matrix.
+- The fully specified low rank approximation matrix usually provides a robust estimation for missing entries.
+
+#### 3.6.1 Geometric Intuition for Latent Factor Models
+
+Assume a ratings matrix with three items, all positively correlated.
+- Thus, the 3-dimensional scatterplot of the ratings can be roughly arranged in a 1-dimensional line, which means the original matrix has a rank of approximately $1$, set aside the noisy variations.
+- When the $m \times n$ ratings matrix has a rank of $p \ll \min\{m,n\}$ (after removing noisy variations), the data can be approximately represented on a $p$ dimensional hyperplane.
+    - In such cases, the missing ratings can be robustly estimated with as few as $p$ specified entries as long as the $p$ dimensional hyperplane is known.
+
+<p align="center">
+<img src="./img/geometric-intuition.png" width=500>
+</p>
+
+#### 3.6.2 Low-Rank Intuition for Latent Factor Models
+
+First, consider the case in which all entries in ratings matrix $R$ are observed.
+- Any $m \times n$ matrix $R$ of rank $k \ll \min\{m,n\}$ can always be expressed as a product of rank-$k$ factors: $R = UV^T$.
+    - $U$ is an $m \times k$ matrix, $V$ is an $n \times k$ matrix.
+    - Each column of $U$ can be viewed as one of the $k$ basis vectors of the $k$ dimensional column space of $R$, while the $j$-th row of $V$ contains the corresponding coefficients to combine these basis vectors into the $j$-th column of $R$ (and vice versa).
+
+Even when matrix $R$ has rank larger than $k$, it can often be approximately expressed as $R \approx UV^T$.
+- The error of this approximation is equal to $||R-UV^T||^2$, where $||\cdot||^2$ is the sum of the squares of the entries in the resulting *residual matrix* $(R-UV^T)$ (see [Frobenius norm](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)).
+- The residual matrix typically represents the noise in the underlying ratings matrix, which cannot be modeled by the low-rank factors.
+
+(P. 93 - "What is the implication of the factorization proces...")
 
 ## Chapter 7: Evaluating Recommender Systems
 
