@@ -921,7 +921,7 @@ First, consider the case in which all entries in ratings matrix $R$ are observed
     - Each column of $U$ can be viewed as one of the $k$ basis vectors of the $k$ dimensional column space of $R$, while the $j$-th row of $V$ contains the corresponding coefficients to combine these basis vectors into the $j$-th column of $R$ (and vice versa).
 
 Even when matrix $R$ has rank larger than $k$, it can often be approximately expressed as $R \approx UV^T$.
-- The error of this approximation is equal to $||R-UV^T||^2$, where $||\cdot||^2$ is the sum of the squares of the entries in the resulting *residual matrix* $(R-UV^T)$ (see [Frobenius norm](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)).
+- The error of this approximation is equal to $\|R-UV^T\|^2$, where $\|\cdot\|^2$ is the sum of the squares of the entries in the resulting *residual matrix* $(R-UV^T)$ (see [Frobenius norm](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)).
 - The residual matrix typically represents the noise in the underlying ratings matrix, which cannot be modeled by the low-rank factors.
 
 (P. 93 - "What is the implication of the factorization proces...")
