@@ -924,7 +924,81 @@ Even when matrix $R$ has rank larger than $k$, it can often be approximately exp
 - The error of this approximation is equal to $\|R-UV^T\|^2$, where $\|\cdot\|^2$ is the sum of the squares of the entries in the resulting *residual matrix* $(R-UV^T)$ (see [Frobenius norm](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)).
 - The residual matrix typically represents the noise in the underlying ratings matrix, which cannot be modeled by the low-rank factors.
 
-(P. 93 - "What is the implication of the factorization proces...")
+#### 3.6.3 Basic Matrix Factorization Principles
+
+The $m \times n$ matrix $R$ is approximately factorized into an $m \times k$ matrix $U$ and an $n \times k$ matrix $V$: $R \approx UV^T$.
+- Each column of $U$ (or $V$) is referred to as *latent vector* or *latent component*, while each row of $U$ (or $V$) as *latent factor*.
+- The $i$-th row $\overline{u_i}$ of $U$ is a *user factor*, and contains $k$ entries corresponding to the affinity of user $i$ towards the $k$ concepts in the ratings matrix.
+- Each row $\overline{v_i}$ of $V$ is an *item factor* and represents the affinity of the $i$-th item towards the $k$ concepts.
+
+Each rating $r_{ij}$ can be approximately expressed as the dot product:
+
+$$
+r_{ij} \approx \overline{u_i} \cdot \overline{v_j} = \sum_{s=1}^{k} u_{is} \cdot v_{js}
+$$
+
+- Each term in the summation can be viewed as the product of the affinity of user $i$ to concept $s$ and the affinity of item $j$ to concept $s$.
+- *The notion of concepts is often not semantically interpretable*.
+
+#### 3.6.4 Unconstrained Matrix Factorization
+
+In this case, no constraints are imposed on the factor matrices $U$ and $V$.
+- In [SVD](https://en.wikipedia.org/wiki/Singular_value_decomposition), for instance, $U$ and $V$ must be orthogonal.
+
+*Optimization problem* (fully specified ratings matrix):
+
+$$
+\text{Minimize } J = \frac{1}{2}\| R-UV^T \|^2
+$$
+
+- For a matrix with missing entries, the objective function is undefined.
+    - It needs to be re-written in terms of the observed entries only.
+
+Let $S$ denote the set of all user-item pairs $(i,j)$ in $R$ which are observed, so that $i \in \{1...m\}$ indicates the user and $j \in \{1...n\}$, the item: $S = \{(i,j): r_{is} \text{ is observed}\}$.
+- If we can factorize the incomplete matrix $R$ into the fully specified factors $U$ and $V$, then all entries in $R$ can be predicted as $\hat{r}_{ij} = \sum_{s=1}^{k} u_{is} \cdot v_{js}$.
+- The difference between the observed and predicted value of a specified entry $(i,j)$ is given by $e_{ij} = (r_{ij} - \hat{r}_{ij}) = r_{ij} - \sum_{s=1}^{k} u_{is} \cdot v_{js}$.
+
+*Modified objective function* (for incomplete ratings matrices):
+
+$$
+\text{Minimize } J = \frac{1}{2} \sum_{(i,j) \in S} e_{ij}^{2} = \frac{1}{2} \sum_{(i,j) \in S} \Bigg( r_{ij} - \sum_{s=1}^{k} u_{is} \cdot v_{js} \Bigg)^2
+$$
+
+- $u_{is}$ and $v_{js}$ are the unknown variables, which need to be learned to minimize the function.
+- Partial derivatives of $J$ w.r.t decision variables $u_{iq}$ and $v_{jq}$:
+
+$$
+\begin{align*}
+\displaystyle\frac{\partial J}{\partial u_{iq}} & = \displaystyle\sum_{j:(i,j) \in S} \Bigg( r_{ij} - \sum_{s=1}^{k} u_{is} \cdot v_{js} \Bigg) (-v_{jq}) \quad \forall i \in \{1...m\},\ \forall q \in \{1...k\} \\
+ & = \displaystyle\sum_{j:(i,j) \in S} (e_{ij}) (-v_{jq}) \quad \forall i \in \{1...m\},\ \forall q \in \{1...k\} \\
+\displaystyle\frac{\partial J}{\partial v_{jq}} & = \displaystyle\sum_{i:(i,j) \in S} \Bigg( r_{ij} - \sum_{s=1}^{k} u_{is} \cdot v_{js} \Bigg) (-u_{iq}) \quad \forall j \in \{1...n\},\ \forall q \in \{1...k\} \\
+  & = \displaystyle\sum_{i:(i,j) \in S} (e_{ij}) (-u_{iq}) \quad \forall j \in \{1...n\},\ \forall q \in \{1...k\}
+\end{align*}
+$$
+
+**Gradient descent**:
+
+The entire vector of partial derivatives provides the gradient $\overline{\nabla J}$ w.r.t. the vector of $(m \cdot k + n \cdot k)$ decision variables in matrices $U$ and $V$ (in turn denoted as $\overline{VAR}$).
+- One can update the entire vector of decision variables as $\overline{VAR} \Leftarrow \overline{VAR} - \alpha \cdot \overline{\nabla J}$, where $\alpha > 0$ is the step size (learning rate).
+
+<p align="center">
+<img src="./img/gradient-descent.png" width=500>
+</p>
+
+Using matrix representation:
+- Error matrix: $E = R - UV^T$ (with unobserved entries set to $0$, thus, a very sparse matrix).
+- Updates: 
+
+$$
+\begin{align*}
+& U \Leftarrow U + \alpha EV \\
+& V \Leftarrow V + \alpha E^T U
+\end{align*}
+$$
+
+**Stochastic Gradient Descent**:
+
+(P. 99)
 
 ## Chapter 7: Evaluating Recommender Systems
 
