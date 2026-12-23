@@ -976,7 +976,7 @@ $$
 \end{align*}
 $$
 
-**Gradient descent**:
+**Gradient descent** (batch update method):
 
 The entire vector of partial derivatives provides the gradient $\overline{\nabla J}$ w.r.t. the vector of $(m \cdot k + n \cdot k)$ decision variables in matrices $U$ and $V$ (in turn denoted as $\overline{VAR}$).
 - One can update the entire vector of decision variables as $\overline{VAR} \Leftarrow \overline{VAR} - \alpha \cdot \overline{\nabla J}$, where $\alpha > 0$ is the step size (learning rate).
@@ -998,7 +998,44 @@ $$
 
 **Stochastic Gradient Descent**:
 
-(P. 99)
+The update can be *stochastically approximated* in terms of the error in a (randomly chosen) observed entry $(i,j)$ as follows:
+
+$$
+\begin{align*}
+& u_{iq} \Leftarrow u_{iq} - \alpha \cdot \bigg[\frac{\partial J}{\partial u_{iq}}\bigg] \quad \forall q \in\{1...k\} \\
+& v_{jq} \Leftarrow v_{jq} - \alpha \cdot \bigg[\frac{\partial J}{\partial v_{jq}}\bigg] \quad \forall q \in\{1...k\}
+\end{align*}
+$$
+
+- Cycle through the observed entries in $R$ one at a time (in random order) and update only the relevant set of $2 \cdot k$ entries in the factor matrices rather than all $(m \cdot k + n \cdot k)$ entries in the factor matrices.
+    - $2\times k$ updates specific for observed entries:
+    $$
+    \begin{align*}
+    & u_{iq} \Leftarrow u_{iq} + \alpha \cdot e_{ij} \cdot v_{jq} \quad \forall q \in\{1...k\}\\
+    & v_{jq} \Leftarrow v_{jq} + \alpha \cdot e_{ij} \cdot u_{iq} \quad \forall q \in\{1...k\}
+    \end{align*}
+    $$
+    - Vectorized form:
+    $$
+    \begin{align*}
+    & \overline{u_i} \Leftarrow \overline{u_i} + \alpha e_{ij} \overline{v_j} \\
+    & \overline{v_j} \Leftarrow \overline{v_j} + \alpha e_{ij} \overline{u_i}
+    \end{align*}
+    $$
+
+> "In practice, faster convergence is achieved by the stochastic gradient descent method as compared to the batch method, although the convergence is much smoother in the latter." (P. 99)
+
+<p align="center">
+<img src="./img/stochastic-gradient-descent.png" width=500>
+</p>
+
+Learning rate:
+- A typical value is a small constant, such as $\alpha = 0.005$.
+- An approach that is more effective in speeding up convergence and avoiding local minima is to use the [bold driver algorithm](https://media.ed.ac.uk/media/%E2%80%9CBold+Driver%E2%80%9D+Gradient+Descent/1_813trhda) to select $\alpha$ adaptatively at each iteration.
+
+**Regularization**:
+
+(P. 100)
 
 ## Chapter 7: Evaluating Recommender Systems
 
